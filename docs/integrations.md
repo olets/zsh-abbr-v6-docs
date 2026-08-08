@@ -117,13 +117,44 @@ z4h load olets/zsh-abbr
     fi
     ```
 
+### zsh-patina
+
+> _By [Michel Krämer](https://github.com/michel-kraemer)._
+
+For [zsh-patina](https://github.com/michel-kraemer/zsh-patina), there is a small Zsh plugin that highlights all abbreviations:
+
+<https://gist.github.com/michel-kraemer/fe6b682578e82a4546d70aebf804ff02>
+
+Save the plugin's code to a file called `zsh-abbr-highlight.zsh` and source it in your `.zshrc`.
+
+:::info
+Make sure to source the plugin _after both_ zsh-abbr and zsh-patina! The order matters so zsh-patina's highlighting is applied correctly.
+:::
+
+To change the highlighting style, set the `$ABBR_HIGHLIGHT_STYLE` variable. Any [zle_highlight](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Character-Highlighting)-compatible specification is accepted.
+
+For example:
+
+```shell
+# .zshrc
+
+# load zsh-abbr and zsh-patina here, then
+
+ABBR_HIGHLIGHT_STYLE="fg=cyan,underline"
+source /path/to/zsh-abbr-highlight.zsh
+```
+
+:::tip
+The plugin is very generic and should work with every syntax highlighter plugin and not just zsh-patina.
+:::
+
 ### zsh-syntax-highlighting
 
 > _By [Ihor Urazov](https://github.com/z0rc) and Henry Bley-Vroman._
 
 To highlight user abbreviations that will expand, [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) users can add these lines to `.zshrc` _below_ where zsh-abbr is loaded. For more info read the [zsh-syntax-highlighting regexp highlighter documentation](https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md).
 
-Replace `<styles for …>` with a [zsh character highlighting](http://zsh.sourceforge.net/Doc/Release/Zsh-Line-Editor.html#Character-Highlighting) string (start at "The available types of highlighting are the following."). For example `fg=blue`, `fg=blue,bg=red,bold`, etc.
+Replace `<styles for …>` with a [zsh character highlighting](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Character-Highlighting) string (start at "The available types of highlighting are the following."). For example `fg=blue`, `fg=blue,bg=red,bold`, etc.
 
 > Known limitations:
 >
