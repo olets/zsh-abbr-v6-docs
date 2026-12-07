@@ -125,24 +125,7 @@ For [zsh-patina](https://github.com/michel-kraemer/zsh-patina), there is a small
 
 <https://gist.github.com/michel-kraemer/fe6b682578e82a4546d70aebf804ff02>
 
-Save the plugin's code to a file called `zsh-abbr-highlight.zsh` and source it in your `.zshrc`.
-
-:::info
-Make sure to source the plugin _after both_ zsh-abbr and zsh-patina! The order matters so zsh-patina's highlighting is applied correctly.
-:::
-
-To change the highlighting style, set the `$ABBR_HIGHLIGHT_STYLE` variable. Any [zle_highlight](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Character-Highlighting)-compatible specification is accepted.
-
-For example:
-
-```shell
-# .zshrc
-
-# load zsh-abbr and zsh-patina here, then
-
-ABBR_HIGHLIGHT_STYLE="fg=cyan,underline"
-source /path/to/zsh-abbr-highlight.zsh
-```
+Save the plugin's code to a file called `zsh-abbr-highlight.zsh` and source it in your `.zshrc`, and follow the plugin's documentation.
 
 :::tip
 The plugin is very generic and should work with every syntax highlighter plugin and not just zsh-patina.
